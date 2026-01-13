@@ -1,0 +1,101 @@
+{
+  "run_id": "2026-01-13T23-08-48_thermal_default",
+  "timestamp": "2026-01-13T23:08:48.997946",
+  "config": {
+    "camera_id": "thermal_default",
+    "target_ids": [
+      "small_puma",
+      "mini_inspire",
+      "micro_mini3"
+    ],
+    "detection_threshold_px2": 60.0,
+    "classification_threshold_px2": 400.0,
+    "num_points": 1000
+  },
+  "results": {
+    "small_puma": {
+      "min": {
+        "detection": [
+          {
+            "distance_m": 6871.567930597207,
+            "width_px": 24.49488467647128,
+            "height_px": 2.4494885010098386,
+            "area_px2": 59.9999383485785
+          }
+        ],
+        "classification": [
+          {
+            "distance_m": 2661.3575654586984,
+            "width_px": 63.24543214475628,
+            "height_px": 6.3245437887589295,
+            "area_px2": 399.9985050384927
+          }
+        ]
+      },
+      "max": {
+        "detection": [],
+        "classification": []
+      }
+    },
+    "mini_inspire": {
+      "min": {
+        "detection": [
+          {
+            "distance_m": 2450.2892914817917,
+            "width_px": 17.3696140691992,
+            "height_px": 3.454296153824137,
+            "area_px2": 59.99979107264441
+          }
+        ],
+        "classification": [
+          {
+            "distance_m": 949.0735878875661,
+            "width_px": 44.846878064762784,
+            "height_px": 8.918701562625195,
+            "area_px2": 399.9759214750614
+          }
+        ]
+      },
+      "max": {
+        "detection": [],
+        "classification": []
+      }
+    },
+    "micro_mini3": {
+      "min": {
+        "detection": [
+          {
+            "distance_m": 1120.6670755858763,
+            "width_px": 19.418427086645092,
+            "height_px": 3.0897828992615337,
+            "area_px2": 59.99872394287297
+          }
+        ],
+        "classification": [
+          {
+            "distance_m": 434.14118170851555,
+            "width_px": 50.133907977487894,
+            "height_px": 7.977108454004869,
+            "area_px2": 399.9236211595208
+          }
+        ]
+      },
+      "max": {
+        "detection": [],
+        "classification": []
+      }
+    }
+  },
+  "metadata": {
+    "target_names": {
+      "small_puma": "AeroVironment Puma RQ20",
+      "mini_inspire": "DJI Inspire 3",
+      "micro_mini3": "DJI Mini 3"
+    },
+    "target_nato_classes": {
+      "small_puma": "small",
+      "mini_inspire": "mini",
+      "micro_mini3": "micro"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "run_id": "2026-01-13T23-27-10_test_cam",
+  "timestamp": "2026-01-13T23:27:10.604281",
+  "config": {
+    "camera_id": "test_cam",
+    "target_ids": [
+      "mini_inspire",
+      "small_puma"
+    ],
+    "detection_threshold_px2": 60.0,
+    "classification_threshold_px2": 400.0,
+    "num_points": 1000
+  },
+  "results": {
+    "mini_inspire": {
+      "min": {
+        "detection": [],
+        "classification": []
+      },
+      "max": {
+        "detection": [],
+        "classification": []
+      }
+    },
+    "small_puma": {
+      "min": {
+        "detection": [
+          {
+            "distance_m": 419.2924073154373,
+            "width_px": 24.49232018287045,
+            "height_px": 2.449240987144218,
+            "area_px2": 59.98759446214588
+          }
+        ],
+        "classification": []
+      },
+      "max": {
+        "detection": [],
+        "classification": []
+      }
+    }
+  },
+  "metadata": {
+    "target_names": {
+      "mini_inspire": "DJI Inspire 3",
+      "small_puma": "AeroVironment Puma RQ20"
+    },
+    "target_nato_classes": {
+      "mini_inspire": "mini",
+      "small_puma": "small"
+    }
+  }
+}

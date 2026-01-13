@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera Target Analysis</title>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #555;
+            margin-top: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+        select, input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        button.secondary {
+            background: #2196F3;
+        }
+        button.secondary:hover {
+            background: #0b7dda;
+        }
+        button.danger {
+            background: #f44336;
+        }
+        button.danger:hover {
+            background: #da190b;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 16px;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+        }
+        .tab.active {
+            color: #4CAF50;
+            border-bottom-color: #4CAF50;
+            font-weight: 600;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #f5f5f5;
+            font-weight: 600;
+        }
+        .chart-container {
+            margin: 30px 0;
+            height: 500px;
+        }
+        .run-item {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            background: #fafafa;
+        }
+        .run-item:hover {
+            background: #f0f0f0;
+        }
+        .run-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .run-meta {
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" x-data="appData()" x-init="init()">
+        <h1>Camera Target Analysis</h1>
+        
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab" :class="{active: activeTab === 'analyze'}" @click="activeTab = 'analyze'">Analyze</button>
+            <button class="tab" :class="{active: activeTab === 'history'}" @click="activeTab = 'history'">History</button>
+            <button class="tab" :class="{active: activeTab === 'compare'}" @click="activeTab = 'compare'">Compare</button>
+            <button class="tab" :class="{active: activeTab === 'cameras'}" @click="activeTab = 'cameras'">Cameras</button>
+        </div>
+        
+        <!-- Analyze Tab -->
+        <div class="tab-content" :class="{active: activeTab === 'analyze'}">
+            <h2>Run Analysis</h2>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" x-model="analysisForm.compareMode" @change="toggleCompareMode()">
+                    Compare Multiple Cameras
+                </label>
+            </div>
+            
+            <div class="form-group" x-show="!analysisForm.compareMode">
+                <label>Camera</label>
+                <select x-model="analysisForm.camera_id">
+                    <option value="">Select a camera...</option>
+                    <template x-for="camera in cameras" :key="camera.id">
+                        <option :value="camera.id" x-text="camera.model + ' (' + camera.type + ')'"></option>
+                    </template>
+                </select>
+            </div>
+            
+            <div x-show="analysisForm.compareMode">
+                <div class="form-group">
+                    <label>Number of Cameras to Compare</label>
+                    <select x-model.number="analysisForm.numCameras" @change="updateCameraSelectors()">
+                        <option :value="2">2 Cameras</option>
+                        <option :value="3">3 Cameras</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Camera 1</label>
+                    <select x-model="analysisForm.camera_id_1">
+                        <option value="">Select camera 1...</option>
+                        <template x-for="camera in cameras" :key="camera.id">
+                            <option :value="camera.id" x-text="camera.model + ' (' + camera.type + ')'"></option>
+                        </template>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Camera 2</label>
+                    <select x-model="analysisForm.camera_id_2">
+                        <option value="">Select camera 2...</option>
+                        <template x-for="camera in cameras" :key="camera.id">
+                            <option :value="camera.id" x-text="camera.model + ' (' + camera.type + ')'"></option>
+                        </template>
+                    </select>
+                </div>
+                
+                <div class="form-group" x-show="analysisForm.numCameras >= 3">
+                    <label>Camera 3</label>
+                    <select x-model="analysisForm.camera_id_3">
+                        <option value="">Select camera 3...</option>
+                        <template x-for="camera in cameras" :key="camera.id">
+                            <option :value="camera.id" x-text="camera.model + ' (' + camera.type + ')'"></option>
+                        </template>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Targets</label>
+                <div class="checkbox-group">
+                    <template x-for="target in targets" :key="target.id">
+                        <div class="checkbox-item">
+                            <input type="checkbox" :value="target.id" x-model="analysisForm.target_ids">
+                            <span x-text="target.name + ' (' + target.nato_class + ')'"></span>
+                        </div>
+                    </template>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Detection Threshold (px²)</label>
+                <input type="number" x-model.number="analysisForm.detection_threshold" step="1" min="0">
+            </div>
+            
+            <div class="form-group">
+                <label>Classification Threshold (px²)</label>
+                <input type="number" x-model.number="analysisForm.classification_threshold" step="1" min="0">
+            </div>
+            
+            <button @click="runAnalysis()" :disabled="analyzing || !canAnalyze()">
+                <span x-show="!analyzing">Run Analysis</span>
+                <span x-show="analyzing">Analyzing...</span>
+            </button>
+            
+            <div x-show="error" class="error" x-text="error"></div>
+            <div x-show="success" class="success" x-text="success"></div>
+            
+            <!-- Results -->
+            <div x-show="currentResults" style="margin-top: 30px;">
+                <h2>Results</h2>
+                <div x-show="currentResults.run_id && !currentResults.compareMode">
+                    <p><strong>Run ID:</strong> <span x-text="currentResults.run_id"></span></p>
+                    <button class="secondary" @click="exportCurrentRun()">Export CSV</button>
+                    <button class="secondary" @click="copyToClipboard()">Copy to Clipboard</button>
+                </div>
+                <div x-show="currentResults.compareMode">
+                    <p><strong>Comparison Mode</strong></p>
+                    <p><strong>Run IDs:</strong> <span x-text="currentResults.run_ids.join(', ')"></span></p>
+                    <button class="secondary" @click="exportComparisonFromResults()">Export Comparison CSV</button>
+                </div>
+                
+                <template x-for="(targetData, targetId) in (currentResults.compareMode ? (currentResults.cameras && currentResults.cameras[0] ? currentResults.cameras[0].results : {}) : currentResults.results)" :key="targetId">
+                    <div style="margin-top: 30px;">
+                        <h3 x-text="targetData.target_name + ' (' + targetData.target_nato_class + ')'"></h3>
+                        <div :id="'chart-' + targetId" class="chart-container"></div>
+                        
+                        <!-- Single Camera Results Table -->
+                        <template x-if="!currentResults.compareMode">
+                            <table class="results-table">
+                                <thead>
+                                    <tr>
+                                        <th>Curve</th>
+                                        <th>Threshold</th>
+                                        <th>Distance (m)</th>
+                                        <th>Width (px)</th>
+                                        <th>Height (px)</th>
+                                        <th>Area (px²)</th>
+                                        <th>Bounding Box</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template x-for="point in getIntersectionPoints(targetData)" :key="point.key">
+                                        <tr>
+                                            <td x-text="point.curve"></td>
+                                            <td x-text="point.threshold"></td>
+                                            <td x-text="point.distance.toFixed(2)"></td>
+                                            <td x-text="point.width.toFixed(2)"></td>
+                                            <td x-text="point.height.toFixed(2)"></td>
+                                            <td x-text="point.area.toFixed(2)"></td>
+                                            <td x-text="point.width.toFixed(2) + ' x ' + point.height.toFixed(2)"></td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </template>
+                        
+                        <!-- Comparison Results Table -->
+                        <template x-if="currentResults.compareMode">
+                            <div style="margin-top: 20px;">
+                                <h4>Comparison Results</h4>
+                                <table class="results-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Camera</th>
+                                            <th>Max Detection Distance (m)</th>
+                                            <th>Max Classification Distance (m)</th>
+                                            <th>Detection Width (px)</th>
+                                            <th>Detection Height (px)</th>
+                                            <th>Classification Width (px)</th>
+                                            <th>Classification Height (px)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template x-for="comparisonRow in getComparisonTableData(targetId)" :key="comparisonRow.key">
+                                            <tr>
+                                                <td x-text="comparisonRow.camera"></td>
+                                                <td x-text="comparisonRow.maxDetection !== null ? comparisonRow.maxDetection.toFixed(2) : 'N/A'"></td>
+                                                <td x-text="comparisonRow.maxClassification !== null ? comparisonRow.maxClassification.toFixed(2) : 'N/A'"></td>
+                                                <td x-text="comparisonRow.detectionWidth !== null ? comparisonRow.detectionWidth.toFixed(2) : 'N/A'"></td>
+                                                <td x-text="comparisonRow.detectionHeight !== null ? comparisonRow.detectionHeight.toFixed(2) : 'N/A'"></td>
+                                                <td x-text="comparisonRow.classificationWidth !== null ? comparisonRow.classificationWidth.toFixed(2) : 'N/A'"></td>
+                                                <td x-text="comparisonRow.classificationHeight !== null ? comparisonRow.classificationHeight.toFixed(2) : 'N/A'"></td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </div>
+        
+        <!-- History Tab -->
+        <div class="tab-content" :class="{active: activeTab === 'history'}">
+            <h2>Run History</h2>
+            <button @click="loadHistory()">Refresh</button>
+            
+            <div x-show="loadingHistory" class="loading">Loading...</div>
+            
+            <template x-for="run in runs" :key="run.run_id">
+                <div class="run-item">
+                    <div class="run-header">
+                        <div>
+                            <strong x-text="run.run_id"></strong>
+                            <div class="run-meta">
+                                <span x-text="run.config.camera_id"></span> | 
+                                <span x-text="run.timestamp"></span>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="secondary" @click="viewRun(run.run_id)">View</button>
+                            <button class="secondary" @click="exportRun(run.run_id)">Export</button>
+                            <button class="danger" @click="deleteRun(run.run_id)">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+        
+        <!-- Compare Tab -->
+        <div class="tab-content" :class="{active: activeTab === 'compare'}">
+            <h2>Compare Runs</h2>
+            <p>Select 2 or more runs to compare maximum detection and classification distances.</p>
+            
+            <div class="form-group">
+                <label>Select Runs</label>
+                <template x-for="run in runs" :key="run.run_id">
+                    <div class="checkbox-item">
+                        <input type="checkbox" :value="run.run_id" x-model="compareForm.run_ids">
+                        <span x-text="run.run_id + ' (' + run.config.camera_id + ')'"></span>
+                    </div>
+                </template>
+            </div>
+            
+            <button @click="compareRuns()" :disabled="compareForm.run_ids.length < 2">Compare</button>
+            
+            <div x-show="comparisonResults" style="margin-top: 30px;">
+                <h3>Comparison Results</h3>
+                <button class="secondary" @click="exportComparison()">Export CSV</button>
+                <div :id="'comparison-chart'" class="chart-container"></div>
+                <table id="comparison-table"></table>
+            </div>
+        </div>
+        
+        <!-- Cameras Tab -->
+        <div class="tab-content" :class="{active: activeTab === 'cameras'}">
+            <h2>Camera Management</h2>
+            <button @click="loadCameras()">Refresh</button>
+            
+            <h3>Add New Camera</h3>
+            <div class="form-group">
+                <label>Camera ID</label>
+                <input type="text" x-model="newCamera.id">
+            </div>
+            <div class="form-group">
+                <label>Model</label>
+                <input type="text" x-model="newCamera.model">
+            </div>
+            <div class="form-group">
+                <label>Type</label>
+                <select x-model="newCamera.type">
+                    <option value="EO">EO</option>
+                    <option value="Thermal">Thermal</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Sensor Width (px)</label>
+                <input type="number" x-model.number="newCamera.sensor_width_px">
+            </div>
+            <div class="form-group">
+                <label>Sensor Height (px)</label>
+                <input type="number" x-model.number="newCamera.sensor_height_px">
+            </div>
+            <div class="form-group">
+                <label>FOV Horizontal (deg)</label>
+                <input type="number" x-model.number="newCamera.fov_horizontal_deg" step="0.01">
+            </div>
+            <div class="form-group">
+                <label>FOV Vertical (deg)</label>
+                <input type="number" x-model.number="newCamera.fov_vertical_deg" step="0.01">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <input type="text" x-model="newCamera.description">
+            </div>
+            <button @click="addCamera()">Add Camera</button>
+            
+            <h3 style="margin-top: 40px;">Existing Cameras</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Model</th>
+                        <th>Type</th>
+                        <th>Sensor</th>
+                        <th>FOV</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template x-for="camera in cameras" :key="camera.id">
+                        <tr>
+                            <td x-text="camera.id"></td>
+                            <td x-text="camera.model"></td>
+                            <td x-text="camera.type"></td>
+                            <td x-text="camera.sensor_width_px + 'x' + camera.sensor_height_px"></td>
+                            <td x-text="camera.fov_horizontal_deg + '°'"></td>
+                            <td x-text="camera.description || ''"></td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script>
+        function appData() {
+            return {
+                activeTab: 'analyze',
+                cameras: [],
+                targets: [],
+                runs: [],
+                analyzing: false,
+                loadingHistory: false,
+                error: '',
+                success: '',
+                currentResults: null,
+                comparisonResults: null,
+                analysisForm: {
+                    compareMode: false,
+                    camera_id: '',
+                    camera_id_1: '',
+                    camera_id_2: '',
+                    camera_id_3: '',
+                    numCameras: 2,
+                    target_ids: [],
+                    detection_threshold: 60,
+                    classification_threshold: 400,
+                    num_points: 1000
+                },
+                compareForm: {
+                    run_ids: []
+                },
+                newCamera: {
+                    id: '',
+                    model: '',
+                    type: 'EO',
+                    sensor_width_px: 1920,
+                    sensor_height_px: 1080,
+                    fov_horizontal_deg: 0.27,
+                    fov_vertical_deg: 0.27,
+                    description: ''
+                },
+                
+                async init() {
+                    await this.loadCameras();
+                    await this.loadTargets();
+                    await this.loadHistory();
+                },
+                
+                async loadCameras() {
+                    try {
+                        const response = await fetch('/api/cameras');
+                        const data = await response.json();
+                        this.cameras = data.cameras;
+                    } catch (e) {
+                        this.error = 'Failed to load cameras: ' + e.message;
+                    }
+                },
+                
+                async loadTargets() {
+                    try {
+                        const response = await fetch('/api/targets');
+                        const data = await response.json();
+                        this.targets = data.targets;
+                    } catch (e) {
+                        this.error = 'Failed to load targets: ' + e.message;
+                    }
+                },
+                
+                async loadHistory() {
+                    this.loadingHistory = true;
+                    try {
+                        const response = await fetch('/api/runs');
+                        const data = await response.json();
+                        this.runs = data.runs;
+                    } catch (e) {
+                        this.error = 'Failed to load history: ' + e.message;
+                    }
+                    this.loadingHistory = false;
+                },
+                
+                canAnalyze() {
+                    if (this.analysisForm.compareMode) {
+                        const cameras = [];
+                        if (this.analysisForm.camera_id_1) cameras.push(this.analysisForm.camera_id_1);
+                        if (this.analysisForm.camera_id_2) cameras.push(this.analysisForm.camera_id_2);
+                        if (this.analysisForm.numCameras >= 3 && this.analysisForm.camera_id_3) {
+                            cameras.push(this.analysisForm.camera_id_3);
+                        }
+                        
+                        // Check we have the right number of unique cameras
+                        const uniqueCameras = [...new Set(cameras)];
+                        const requiredCameras = this.analysisForm.numCameras;
+                        
+                        return uniqueCameras.length === requiredCameras &&
+                               this.analysisForm.target_ids.length > 0 &&
+                               this.analysisForm.detection_threshold > 0 &&
+                               this.analysisForm.classification_threshold > 0;
+                    } else {
+                        return this.analysisForm.camera_id && 
+                               this.analysisForm.target_ids.length > 0 &&
+                               this.analysisForm.detection_threshold > 0 &&
+                               this.analysisForm.classification_threshold > 0;
+                    }
+                },
+                
+                toggleCompareMode() {
+                    if (!this.analysisForm.compareMode) {
+                        this.analysisForm.camera_id_1 = '';
+                        this.analysisForm.camera_id_2 = '';
+                        this.analysisForm.camera_id_3 = '';
+                        this.analysisForm.numCameras = 2;
+                    } else {
+                        this.analysisForm.camera_id = '';
+                    }
+                },
+                
+                updateCameraSelectors() {
+                    if (this.analysisForm.numCameras < 3) {
+                        this.analysisForm.camera_id_3 = '';
+                    }
+                },
+                
+                async runAnalysis() {
+                    this.analyzing = true;
+                    this.error = '';
+                    this.success = '';
+                    
+                    try {
+                        if (this.analysisForm.compareMode) {
+                            // Run comparison analysis
+                            await this.runComparisonAnalysis();
+                        } else {
+                            // Run single camera analysis
+                            const response = await fetch('/api/analyze', {
+                                method: 'POST',
+                                headers: {'Content-Type': 'application/json'},
+                                body: JSON.stringify({
+                                    camera_id: this.analysisForm.camera_id,
+                                    target_ids: this.analysisForm.target_ids,
+                                    detection_threshold: this.analysisForm.detection_threshold,
+                                    classification_threshold: this.analysisForm.classification_threshold,
+                                    num_points: this.analysisForm.num_points
+                                })
+                            });
+                            
+                            if (!response.ok) {
+                                const error = await response.json();
+                                throw new Error(error.detail || 'Analysis failed');
+                            }
+                            
+                            const data = await response.json();
+                            this.currentResults = data;
+                            this.success = 'Analysis complete! Run ID: ' + data.run_id;
+                            
+                            // Plot charts
+                            await this.plotResults(data);
+                            
+                            // Reload history
+                            await this.loadHistory();
+                        }
+                    } catch (e) {
+                        this.error = e.message;
+                    }
+                    
+                    this.analyzing = false;
+                },
+                
+                async runComparisonAnalysis() {
+                    // Build list of cameras to analyze
+                    const cameraIds = [
+                        this.analysisForm.camera_id_1,
+                        this.analysisForm.camera_id_2
+                    ];
+                    if (this.analysisForm.numCameras >= 3 && this.analysisForm.camera_id_3) {
+                        cameraIds.push(this.analysisForm.camera_id_3);
+                    }
+                    
+                    // Run analysis for all cameras in parallel
+                    const requests = cameraIds.map(cameraId => 
+                        fetch('/api/analyze', {
+                            method: 'POST',
+                            headers: {'Content-Type': 'application/json'},
+                            body: JSON.stringify({
+                                camera_id: cameraId,
+                                target_ids: this.analysisForm.target_ids,
+                                detection_threshold: this.analysisForm.detection_threshold,
+                                classification_threshold: this.analysisForm.classification_threshold,
+                                num_points: this.analysisForm.num_points
+                            })
+                        })
+                    );
+                    
+                    const responses = await Promise.all(requests);
+                    
+                    // Check for errors
+                    const errors = [];
+                    for (let i = 0; i < responses.length; i++) {
+                        if (!responses[i].ok) {
+                            const error = await responses[i].json().catch(() => null);
+                            errors.push(`Camera ${i + 1}: ${error?.detail || 'Failed'}`);
+                        }
+                    }
+                    
+                    if (errors.length > 0) {
+                        throw new Error(errors.join(' / '));
+                    }
+                    
+                    // Parse all results
+                    const results = await Promise.all(responses.map(r => r.json()));
+                    
+                    // Combine results for comparison
+                    const comparisonData = {
+                        compareMode: true,
+                        cameras: results,
+                        run_ids: results.map(r => r.run_id),
+                        numCameras: this.analysisForm.numCameras
+                    };
+                    
+                    this.currentResults = comparisonData;
+                    
+                    const runIdsStr = results.map(r => r.run_id).join(', ');
+                    this.success = `Comparison complete! Run IDs: ${runIdsStr}`;
+                    
+                    // Plot comparison charts
+                    await this.plotComparisonResults(results);
+                    
+                    // Reload history
+                    await this.loadHistory();
+                },
+                
+                async plotComparisonResults(results) {
+                    await this.$nextTick();
+                    
+                    // Color palette for cameras
+                    const colors = ['blue', 'orange', 'purple', 'brown', 'pink'];
+                    
+                    // Get first target to determine common targets
+                    const firstResult = results[0];
+                    if (!firstResult || !firstResult.results) return;
+                    
+                    for (const targetId of Object.keys(firstResult.results)) {
+                        // Check if all cameras have this target
+                        const allHaveTarget = results.every(r => r.results[targetId]);
+                        if (!allHaveTarget) continue;
+                        
+                        const chartId = 'chart-' + targetId;
+                        const chartElement = document.getElementById(chartId);
+                        
+                        if (!chartElement) {
+                            console.error(`Chart element ${chartId} not found`);
+                            continue;
+                        }
+                        
+                        const traces = [];
+                        
+                        // Add trace for each camera
+                        results.forEach((result, index) => {
+                            const targetData = result.results[targetId];
+                            traces.push({
+                                x: targetData.distances,
+                                y: targetData.pixel_areas,
+                                type: 'scatter',
+                                mode: 'lines',
+                                name: result.camera.model,
+                                line: {color: colors[index % colors.length]}
+                            });
+                        });
+                        
+                        // Add threshold lines
+                        const firstTargetData = firstResult.results[targetId];
+                        traces.push({
+                            x: [firstTargetData.distances[0], firstTargetData.distances[firstTargetData.distances.length - 1]],
+                            y: [this.analysisForm.detection_threshold, this.analysisForm.detection_threshold],
+                            type: 'scatter',
+                            mode: 'lines',
+                            name: 'Detection',
+                            line: {color: 'red', dash: 'dash'}
+                        });
+                        
+                        traces.push({
+                            x: [firstTargetData.distances[0], firstTargetData.distances[firstTargetData.distances.length - 1]],
+                            y: [this.analysisForm.classification_threshold, this.analysisForm.classification_threshold],
+                            type: 'scatter',
+                            mode: 'lines',
+                            name: 'Classification',
+                            line: {color: 'green', dash: 'dash'}
+                        });
+                        
+                        Plotly.newPlot(chartId, traces, {
+                            title: firstTargetData.target_name + ' - Comparison',
+                            xaxis: {title: 'Distance (m)'},
+                            yaxis: {title: 'Pixel Area (px²)'},
+                            hovermode: 'closest'
+                        });
+                    }
+                },
+                
+                async plotResults(data) {
+                    // Wait for next tick to ensure DOM is updated
+                    await this.$nextTick();
+                    
+                    for (const [targetId, targetData] of Object.entries(data.results)) {
+                        const chartId = 'chart-' + targetId;
+                        const chartElement = document.getElementById(chartId);
+                        
+                        if (!chartElement) {
+                            console.error(`Chart element ${chartId} not found`);
+                            continue;
+                        }
+                        
+                        const distances = targetData.distances;
+                        const pixelAreas = targetData.pixel_areas;
+                        
+                        const trace = {
+                            x: distances,
+                            y: pixelAreas,
+                            type: 'scatter',
+                            mode: 'lines',
+                            name: targetData.target_name,
+                            line: {color: 'blue'}
+                        };
+                        
+                        const detectionLine = {
+                            x: [distances[0], distances[distances.length - 1]],
+                            y: [this.analysisForm.detection_threshold, this.analysisForm.detection_threshold],
+                            type: 'scatter',
+                            mode: 'lines',
+                            name: 'Detection',
+                            line: {color: 'red', dash: 'dash'}
+                        };
+                        
+                        const classificationLine = {
+                            x: [distances[0], distances[distances.length - 1]],
+                            y: [this.analysisForm.classification_threshold, this.analysisForm.classification_threshold],
+                            type: 'scatter',
+                            mode: 'lines',
+                            name: 'Classification',
+                            line: {color: 'green', dash: 'dash'}
+                        };
+                        
+                        Plotly.newPlot(chartId, [trace, detectionLine, classificationLine], {
+                            title: targetData.target_name + ' - ' + data.camera.model,
+                            xaxis: {title: 'Distance (m)'},
+                            yaxis: {title: 'Pixel Area (px²)'},
+                            hovermode: 'closest'
+                        });
+                    }
+                },
+                
+                getIntersectionPoints(targetData) {
+                    const points = [];
+                    let key = 0;
+                    
+                    for (const [curveType, curveData] of Object.entries(targetData.min || {})) {
+                        for (const point of curveData) {
+                            points.push({
+                                key: key++,
+                                curve: 'min',
+                                threshold: curveType,
+                                distance: point[0],
+                                width: point[1],
+                                height: point[2],
+                                area: point[1] * point[2]
+                            });
+                        }
+                    }
+                    
+                    return points;
+                },
+                
+                getComparisonTableData(targetId) {
+                    if (!this.currentResults || !this.currentResults.compareMode) return [];
+                    
+                    const rows = [];
+                    let key = 0;
+                    
+                    // Helper function to find max distance and dimensions
+                    const getMaxData = (targetData, thresholdType) => {
+                        const intersections = targetData.min[thresholdType] || [];
+                        if (intersections.length === 0) return { distance: null, width: null, height: null };
+                        
+                        let maxDistance = null;
+                        let maxWidth = null;
+                        let maxHeight = null;
+                        
+                        for (const point of intersections) {
+                            const distance = point[0];
+                            if (maxDistance === null || distance > maxDistance) {
+                                maxDistance = distance;
+                                maxWidth = point[1];
+                                maxHeight = point[2];
+                            }
+                        }
+                        
+                        return { distance: maxDistance, width: maxWidth, height: maxHeight };
+                    };
+                    
+                    // Process each camera result
+                    for (const cameraResult of this.currentResults.cameras) {
+                        const targetData = cameraResult.results[targetId];
+                        if (!targetData) continue;
+                        
+                        const detection = getMaxData(targetData, 'detection');
+                        const classification = getMaxData(targetData, 'classification');
+                        
+                        rows.push({
+                            key: key++,
+                            camera: cameraResult.camera.model,
+                            maxDetection: detection.distance,
+                            maxClassification: classification.distance,
+                            detectionWidth: detection.width,
+                            detectionHeight: detection.height,
+                            classificationWidth: classification.width,
+                            classificationHeight: classification.height
+                        });
+                    }
+                    
+                    return rows;
+                },
+                
+                async exportCurrentRun() {
+                    if (!this.currentResults) return;
+                    window.open(`/api/runs/${this.currentResults.run_id}/export`, '_blank');
+                },
+                
+                async copyToClipboard() {
+                    if (!this.currentResults) return;
+                    try {
+                        const csvContent = await fetch(`/api/runs/${this.currentResults.run_id}/export?format=csv`)
+                            .then(r => r.text());
+                        await navigator.clipboard.writeText(csvContent);
+                        this.success = 'Copied to clipboard!';
+                    } catch (e) {
+                        this.error = 'Failed to copy: ' + e.message;
+                    }
+                },
+                
+                async viewRun(runId) {
+                    try {
+                        const response = await fetch(`/api/runs/${runId}`);
+                        const data = await response.json();
+                        this.currentResults = {
+                            run_id: data.run_id,
+                            results: data.results,
+                            camera: {id: data.config.camera_id}
+                        };
+                        this.activeTab = 'analyze';
+                    } catch (e) {
+                        this.error = 'Failed to load run: ' + e.message;
+                    }
+                },
+                
+                async exportRun(runId) {
+                    window.open(`/api/runs/${runId}/export`, '_blank');
+                },
+                
+                async deleteRun(runId) {
+                    if (!confirm('Delete this run?')) return;
+                    try {
+                        const response = await fetch(`/api/runs/${runId}`, {
+                            method: 'DELETE'
+                        });
+                        if (!response.ok) {
+                            const error = await response.json();
+                            throw new Error(error.detail || 'Failed to delete');
+                        }
+                        this.success = 'Run deleted successfully';
+                        await this.loadHistory();
+                    } catch (e) {
+                        this.error = 'Failed to delete: ' + e.message;
+                    }
+                },
+                
+                async compareRuns() {
+                    if (this.compareForm.run_ids.length < 2) return;
+                    
+                    try {
+                        const response = await fetch(`/api/compare?run_ids=${this.compareForm.run_ids.join(',')}`);
+                        const data = await response.json();
+                        this.comparisonResults = data;
+                        // TODO: Plot comparison chart and table
+                    } catch (e) {
+                        this.error = 'Failed to compare: ' + e.message;
+                    }
+                },
+                
+                async addCamera() {
+                    try {
+                        const response = await fetch('/api/cameras', {
+                            method: 'POST',
+                            headers: {'Content-Type': 'application/json'},
+                            body: JSON.stringify(this.newCamera)
+                        });
+                        
+                        if (!response.ok) {
+                            const error = await response.json();
+                            throw new Error(error.detail || 'Failed to add camera');
+                        }
+                        
+                        this.success = 'Camera added successfully!';
+                        await this.loadCameras();
+                        this.newCamera = {
+                            id: '', model: '', type: 'EO',
+                            sensor_width_px: 1920, sensor_height_px: 1080,
+                            fov_horizontal_deg: 0.27, fov_vertical_deg: 0.27,
+                            description: ''
+                        };
+                    } catch (e) {
+                        this.error = e.message;
+                    }
+                },
+                
+                async exportComparison() {
+                    if (!this.comparisonResults || !this.compareForm.run_ids.length) return;
+                    try {
+                        const csvContent = await fetch(`/api/compare/export?run_ids=${this.compareForm.run_ids.join(',')}`)
+                            .then(r => r.text());
+                        const blob = new Blob([csvContent], {type: 'text/csv'});
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `comparison_${this.compareForm.run_ids.join('_')}.csv`;
+                        a.click();
+                        window.URL.revokeObjectURL(url);
+                    } catch (e) {
+                        this.error = 'Failed to export: ' + e.message;
+                    }
+                },
+                
+                async exportComparisonFromResults() {
+                    if (!this.currentResults || !this.currentResults.compareMode || !this.currentResults.run_ids) return;
+                    try {
+                        const response = await fetch(`/api/compare/export?run_ids=${this.currentResults.run_ids.join(',')}`);
+                        const blob = await response.blob();
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `comparison_${this.currentResults.run_ids.join('_')}.csv`;
+                        a.click();
+                        window.URL.revokeObjectURL(url);
+                    } catch (e) {
+                        this.error = 'Failed to export: ' + e.message;
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
+

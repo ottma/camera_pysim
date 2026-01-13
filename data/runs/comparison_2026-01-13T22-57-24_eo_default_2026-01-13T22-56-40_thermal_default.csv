@@ -1,0 +1,13 @@
+Comparison Report: Maximum Detection and Classification Distances
+Date Range: 2026-01-13T22:56:40.584592 to 2026-01-13T22:57:24.968484
+
+Cameras compared:
+  - 2026-01-13T22-57-24_eo_default: EO Camera Default (eo_default)
+  - 2026-01-13T22-56-40_thermal_default: Thermal Camera Default (thermal_default)
+
+Target	NATO Class	Camera	Max Detection Distance (m) - Min	Max Detection Distance (m) - Max	Max Classification Distance (m) - Min	Max Classification Distance (m) - Max
+DJI Mini 3	micro	Thermal Camera Default	1120.67	N/A	434.14	N/A
+DJI Inspire 3	mini	EO Camera Default	13925.76	N/A	5393.44	N/A
+DJI Inspire 3	mini	Thermal Camera Default	2450.29	N/A	949.07	N/A
+AeroVironment Puma RQ20	small	EO Camera Default	N/A	N/A	N/A	N/A
+AeroVironment Puma RQ20	small	Thermal Camera Default	6871.57	N/A	2661.36	N/A

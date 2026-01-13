@@ -1,0 +1,10 @@
+Comparison Report: Maximum Detection and Classification Distances
+Date Range: 2026-01-13T23:30:58.704116 to 2026-01-13T23:31:05.356832
+
+Cameras compared:
+  - 2026-01-13T23-31-05_KENIS_1280_AK: KENIS 1280 AK (KENIS_1280_AK)
+  - 2026-01-13T23-30-58_hevi_track_m_sd900_crafter: Hevi SD900 (Crafter) (hevi_track_m_sd900_crafter)
+
+Target	NATO Class	Camera	Max Detection Distance (m) - Min	Max Detection Distance (m) - Max	Max Classification Distance (m) - Min	Max Classification Distance (m) - Max
+DJI Inspire 3	mini	KENIS 1280 AK	2491.14	N/A	964.88	N/A
+DJI Inspire 3	mini	Hevi SD900 (Crafter)	2450.29	N/A	949.07	N/A

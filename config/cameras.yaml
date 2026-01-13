@@ -1,0 +1,61 @@
+cameras:
+- id: eo_default
+  model: EO Camera Default
+  type: EO
+  sensor:
+    width_px: 1920
+    height_px: 1080
+  fov:
+    horizontal_deg: 0.27
+    vertical_deg: 0.27
+  description: Default EO camera configuration
+- id: thermal_default
+  model: Thermal Camera Default
+  type: Thermal
+  sensor:
+    width_px: 640
+    height_px: 512
+  fov:
+    horizontal_deg: 0.61
+    vertical_deg: 0.61
+  description: Default thermal camera configuration
+- id: hevi_track_m_hd720_best_hevi
+  model: Hevi HD720 (Best Hevi IR)
+  type: Thermal
+  sensor:
+    width_px: 1280
+    height_px: 960
+  fov:
+    horizontal_deg: 0.6
+    vertical_deg: 0.6
+  description: Hevi HD720 (Best Hevi IR)
+- id: hevi_track_m_sd900_crafter
+  model: Hevi SD900 (Crafter)
+  type: Thermal
+  sensor:
+    width_px: 640
+    height_px: 512
+  fov:
+    horizontal_deg: 0.61
+    vertical_deg: 0.61
+  description: Hevi SD900 (Crafter's current IR camera)
+- id: KENIS_1280_AK
+  model: KENIS 1280 AK
+  type: Thermal
+  sensor:
+    width_px: 1280
+    height_px: 1024
+  fov:
+    horizontal_deg: 1.2
+    vertical_deg: 1.2
+  description: 'Alternative IR camera from Hevi. Optics not good enough. '
+- id: test_cam
+  model: test_camera
+  type: Thermal
+  sensor:
+    width_px: 1280
+    height_px: 1024
+  fov:
+    horizontal_deg: 20.0
+    vertical_deg: 20.0
+  description: test camera for control

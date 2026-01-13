@@ -1,0 +1,47 @@
+{
+  "run_id": "2026-01-13T23-37-09_hevi_track_m_sd900_crafter",
+  "timestamp": "2026-01-13T23:37:09.768720",
+  "config": {
+    "camera_id": "hevi_track_m_sd900_crafter",
+    "target_ids": [
+      "mini_inspire"
+    ],
+    "detection_threshold_px2": 60.0,
+    "classification_threshold_px2": 400.0,
+    "num_points": 1000
+  },
+  "results": {
+    "mini_inspire": {
+      "min": {
+        "detection": [
+          {
+            "distance_m": 2450.2892914817917,
+            "width_px": 17.3696140691992,
+            "height_px": 3.454296153824137,
+            "area_px2": 59.99979107264441
+          }
+        ],
+        "classification": [
+          {
+            "distance_m": 949.0735878875661,
+            "width_px": 44.846878064762784,
+            "height_px": 8.918701562625195,
+            "area_px2": 399.9759214750614
+          }
+        ]
+      },
+      "max": {
+        "detection": [],
+        "classification": []
+      }
+    }
+  },
+  "metadata": {
+    "target_names": {
+      "mini_inspire": "DJI Inspire 3"
+    },
+    "target_nato_classes": {
+      "mini_inspire": "mini"
+    }
+  }
+}

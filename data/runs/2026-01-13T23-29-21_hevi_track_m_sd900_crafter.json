@@ -1,0 +1,74 @@
+{
+  "run_id": "2026-01-13T23-29-21_hevi_track_m_sd900_crafter",
+  "timestamp": "2026-01-13T23:29:21.950655",
+  "config": {
+    "camera_id": "hevi_track_m_sd900_crafter",
+    "target_ids": [
+      "mini_inspire",
+      "small_puma"
+    ],
+    "detection_threshold_px2": 60.0,
+    "classification_threshold_px2": 400.0,
+    "num_points": 1000
+  },
+  "results": {
+    "mini_inspire": {
+      "min": {
+        "detection": [
+          {
+            "distance_m": 2450.2892914817917,
+            "width_px": 17.3696140691992,
+            "height_px": 3.454296153824137,
+            "area_px2": 59.99979107264441
+          }
+        ],
+        "classification": [
+          {
+            "distance_m": 949.0735878875661,
+            "width_px": 44.846878064762784,
+            "height_px": 8.918701562625195,
+            "area_px2": 399.9759214750614
+          }
+        ]
+      },
+      "max": {
+        "detection": [],
+        "classification": []
+      }
+    },
+    "small_puma": {
+      "min": {
+        "detection": [
+          {
+            "distance_m": 6871.567930597207,
+            "width_px": 24.49488467647128,
+            "height_px": 2.4494885010098386,
+            "area_px2": 59.9999383485785
+          }
+        ],
+        "classification": [
+          {
+            "distance_m": 2661.3575654586984,
+            "width_px": 63.24543214475628,
+            "height_px": 6.3245437887589295,
+            "area_px2": 399.9985050384927
+          }
+        ]
+      },
+      "max": {
+        "detection": [],
+        "classification": []
+      }
+    }
+  },
+  "metadata": {
+    "target_names": {
+      "mini_inspire": "DJI Inspire 3",
+      "small_puma": "AeroVironment Puma RQ20"
+    },
+    "target_nato_classes": {
+      "mini_inspire": "mini",
+      "small_puma": "small"
+    }
+  }
+}

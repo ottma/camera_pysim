@@ -1,0 +1,8 @@
+Camera: EO Camera Default (eo_default)
+Detection Threshold: 60.0 px²
+Classification Threshold: 400.0 px²
+Run Date: 2026-01-13T22:57:24.968484
+
+Target	NATO Class	Curve	Threshold	Distance (m)	Width (px)	Height (px)	Area (px²)	Bounding Box
+DJI Inspire 3	mini	min	detection	13925.76	20.71	2.90	60.00	20.71 x 2.90
+DJI Inspire 3	mini	min	classification	5393.44	53.48	7.48	400.00	53.48 x 7.48

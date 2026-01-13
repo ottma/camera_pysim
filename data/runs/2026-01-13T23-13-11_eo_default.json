@@ -1,0 +1,33 @@
+{
+  "run_id": "2026-01-13T23-13-11_eo_default",
+  "timestamp": "2026-01-13T23:13:11.770013",
+  "config": {
+    "camera_id": "eo_default",
+    "target_ids": [
+      "small_puma"
+    ],
+    "detection_threshold_px2": 60.0,
+    "classification_threshold_px2": 400.0,
+    "num_points": 1000
+  },
+  "results": {
+    "small_puma": {
+      "min": {
+        "detection": [],
+        "classification": []
+      },
+      "max": {
+        "detection": [],
+        "classification": []
+      }
+    }
+  },
+  "metadata": {
+    "target_names": {
+      "small_puma": "AeroVironment Puma RQ20"
+    },
+    "target_nato_classes": {
+      "small_puma": "small"
+    }
+  }
+}
