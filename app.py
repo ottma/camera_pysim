@@ -54,6 +54,14 @@ class CameraCreate(BaseModel):
     description: Optional[str] = None
 
 
+class TargetCreate(BaseModel):
+    id: str
+    name: str
+    width_m: float
+    height_m: float
+    nato_class: str  # "small", "mini", or "micro"
+
+
 # API Endpoints
 @app.get("/")
 async def read_root():
@@ -321,6 +329,51 @@ async def create_camera(camera: CameraCreate):
             yaml.dump(data, f, default_flow_style=False, sort_keys=False)
         
         return {"message": "Camera created successfully", "camera": new_camera}
+    
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/targets")
+async def create_target(target: TargetCreate):
+    """Add a new target (saves to YAML)."""
+    try:
+        import yaml
+        from pathlib import Path
+        
+        # Validate NATO class
+        valid_nato_classes = ['small', 'mini', 'micro']
+        if target.nato_class.lower() not in valid_nato_classes:
+            raise HTTPException(
+                status_code=400, 
+                detail=f"Invalid NATO class. Must be one of: {', '.join(valid_nato_classes)}"
+            )
+        
+        targets_file = Path("config/targets.yaml")
+        with open(targets_file, 'r') as f:
+            data = yaml.safe_load(f)
+        
+        # Check if target ID already exists
+        if any(tgt.get('id') == target.id for tgt in data.get('targets', [])):
+            raise HTTPException(status_code=400, detail=f"Target with ID '{target.id}' already exists")
+        
+        # Add new target
+        new_target = {
+            'id': target.id,
+            'name': target.name,
+            'width_m': target.width_m,
+            'height_m': target.height_m,
+            'nato_class': target.nato_class.lower()
+        }
+        
+        data['targets'].append(new_target)
+        
+        with open(targets_file, 'w') as f:
+            yaml.dump(data, f, default_flow_style=False, sort_keys=False)
+        
+        return {"message": "Target created successfully", "target": new_target}
     
     except HTTPException:
         raise

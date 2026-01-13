@@ -187,6 +187,7 @@
             <button class="tab" :class="{active: activeTab === 'history'}" @click="activeTab = 'history'">History</button>
             <button class="tab" :class="{active: activeTab === 'compare'}" @click="activeTab = 'compare'">Compare</button>
             <button class="tab" :class="{active: activeTab === 'cameras'}" @click="activeTab = 'cameras'">Cameras</button>
+            <button class="tab" :class="{active: activeTab === 'targets'}" @click="activeTab = 'targets'">Targets</button>
         </div>
         
         <!-- Analyze Tab -->
@@ -487,6 +488,64 @@
                 </tbody>
             </table>
         </div>
+        
+        <!-- Targets Tab -->
+        <div class="tab-content" :class="{active: activeTab === 'targets'}">
+            <h2>Target Management</h2>
+            <button @click="loadTargets()">Refresh</button>
+            
+            <h3>Add New Target</h3>
+            <div class="form-group">
+                <label>Target ID</label>
+                <input type="text" x-model="newTarget.id" placeholder="e.g., dji_mavic_3">
+            </div>
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" x-model="newTarget.name" placeholder="e.g., DJI Mavic 3">
+            </div>
+            <div class="form-group">
+                <label>Width (m)</label>
+                <input type="number" x-model.number="newTarget.width_m" step="0.001" min="0">
+            </div>
+            <div class="form-group">
+                <label>Height (m)</label>
+                <input type="number" x-model.number="newTarget.height_m" step="0.001" min="0">
+            </div>
+            <div class="form-group">
+                <label>NATO Class</label>
+                <select x-model="newTarget.nato_class">
+                    <option value="">Select NATO class...</option>
+                    <option value="small">small</option>
+                    <option value="mini">mini</option>
+                    <option value="micro">micro</option>
+                </select>
+            </div>
+            <button @click="addTarget()">Add Target</button>
+            
+            <h3 style="margin-top: 40px;">Existing Targets</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Width (m)</th>
+                        <th>Height (m)</th>
+                        <th>NATO Class</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template x-for="target in targets" :key="target.id">
+                        <tr>
+                            <td x-text="target.id"></td>
+                            <td x-text="target.name"></td>
+                            <td x-text="target.width_m"></td>
+                            <td x-text="target.height_m"></td>
+                            <td x-text="target.nato_class"></td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
     </div>
     
     <script>
@@ -526,6 +585,13 @@
                     fov_horizontal_deg: 0.27,
                     fov_vertical_deg: 0.27,
                     description: ''
+                },
+                newTarget: {
+                    id: '',
+                    name: '',
+                    width_m: 0,
+                    height_m: 0,
+                    nato_class: ''
                 },
                 
                 async init() {
@@ -992,6 +1058,33 @@
                             sensor_width_px: 1920, sensor_height_px: 1080,
                             fov_horizontal_deg: 0.27, fov_vertical_deg: 0.27,
                             description: ''
+                        };
+                    } catch (e) {
+                        this.error = e.message;
+                    }
+                },
+                
+                async addTarget() {
+                    try {
+                        const response = await fetch('/api/targets', {
+                            method: 'POST',
+                            headers: {'Content-Type': 'application/json'},
+                            body: JSON.stringify(this.newTarget)
+                        });
+                        
+                        if (!response.ok) {
+                            const error = await response.json();
+                            throw new Error(error.detail || 'Failed to add target');
+                        }
+                        
+                        this.success = 'Target added successfully!';
+                        await this.loadTargets();
+                        this.newTarget = {
+                            id: '',
+                            name: '',
+                            width_m: 0,
+                            height_m: 0,
+                            nato_class: ''
                         };
                     } catch (e) {
                         this.error = e.message;
