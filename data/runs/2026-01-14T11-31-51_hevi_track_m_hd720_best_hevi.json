@@ -1,0 +1,47 @@
+{
+  "run_id": "2026-01-14T11-31-51_hevi_track_m_hd720_best_hevi",
+  "timestamp": "2026-01-14T11:31:51.205487",
+  "config": {
+    "camera_id": "hevi_track_m_hd720_best_hevi",
+    "target_ids": [
+      "mini_inspire"
+    ],
+    "detection_threshold_px2": 60.0,
+    "classification_threshold_px2": 400.0,
+    "num_points": 1000
+  },
+  "results": {
+    "mini_inspire": {
+      "min": {
+        "detection": [
+          {
+            "distance_m": 4824.02974091194,
+            "width_px": 17.93928252880941,
+            "height_px": 3.344612002529292,
+            "area_px2": 59.99993966261999
+          }
+        ],
+        "classification": [
+          {
+            "distance_m": 1868.377654848828,
+            "width_px": 46.31870552052281,
+            "height_px": 8.635690956716305,
+            "area_px2": 399.9940263903844
+          }
+        ]
+      },
+      "max": {
+        "detection": [],
+        "classification": []
+      }
+    }
+  },
+  "metadata": {
+    "target_names": {
+      "mini_inspire": "DJI Inspire 3"
+    },
+    "target_nato_classes": {
+      "mini_inspire": "mini"
+    }
+  }
+}

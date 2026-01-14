@@ -1,0 +1,47 @@
+{
+  "run_id": "2026-01-14T14-53-05_KENIS_1280_AC",
+  "timestamp": "2026-01-14T14:53:05.375250",
+  "config": {
+    "camera_id": "KENIS_1280_AC",
+    "target_ids": [
+      "micro_mini3"
+    ],
+    "detection_threshold_px2": 60.0,
+    "classification_threshold_px2": 400.0,
+    "num_points": 1000
+  },
+  "results": {
+    "micro_mini3": {
+      "min": {
+        "detection": [
+          {
+            "distance_m": 1242.9450666370083,
+            "width_px": 19.418304484483066,
+            "height_px": 3.0897633864666143,
+            "area_px2": 59.99796622341624
+          }
+        ],
+        "classification": [
+          {
+            "distance_m": 481.3712897855965,
+            "width_px": 50.13850895305461,
+            "height_px": 7.977840459724204,
+            "area_px2": 399.99702531592334
+          }
+        ]
+      },
+      "max": {
+        "detection": [],
+        "classification": []
+      }
+    }
+  },
+  "metadata": {
+    "target_names": {
+      "micro_mini3": "DJI Mini 3"
+    },
+    "target_nato_classes": {
+      "micro_mini3": "micro"
+    }
+  }
+}

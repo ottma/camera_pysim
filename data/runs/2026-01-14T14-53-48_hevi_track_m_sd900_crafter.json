@@ -1,0 +1,47 @@
+{
+  "run_id": "2026-01-14T14-53-48_hevi_track_m_sd900_crafter",
+  "timestamp": "2026-01-14T14:53:48.534430",
+  "config": {
+    "camera_id": "hevi_track_m_sd900_crafter",
+    "target_ids": [
+      "dji_matrice30T"
+    ],
+    "detection_threshold_px2": 60.0,
+    "classification_threshold_px2": 400.0,
+    "num_points": 1000
+  },
+  "results": {
+    "dji_matrice30T": {
+      "min": {
+        "detection": [
+          {
+            "distance_m": 2461.7533931350185,
+            "width_px": 14.28524139729153,
+            "height_px": 4.200105180060525,
+            "area_px2": 59.99951639117921
+          }
+        ],
+        "classification": [
+          {
+            "distance_m": 953.4639598076282,
+            "width_px": 36.88393081776349,
+            "height_px": 10.844506449257052,
+            "area_px2": 399.98802562718714
+          }
+        ]
+      },
+      "max": {
+        "detection": [],
+        "classification": []
+      }
+    }
+  },
+  "metadata": {
+    "target_names": {
+      "dji_matrice30T": "DJI Matrice 30T"
+    },
+    "target_nato_classes": {
+      "dji_matrice30T": "mini"
+    }
+  }
+}

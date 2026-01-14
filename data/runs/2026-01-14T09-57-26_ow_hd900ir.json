@@ -1,0 +1,47 @@
+{
+  "run_id": "2026-01-14T09-57-26_ow_hd900ir",
+  "timestamp": "2026-01-14T09:57:26.823202",
+  "config": {
+    "camera_id": "ow_hd900ir",
+    "target_ids": [
+      "mini_inspire"
+    ],
+    "detection_threshold_px2": 60.0,
+    "classification_threshold_px2": 400.0,
+    "num_points": 1000
+  },
+  "results": {
+    "mini_inspire": {
+      "min": {
+        "detection": [
+          {
+            "distance_m": 4106.497838041274,
+            "width_px": 15.610271443028024,
+            "height_px": 3.8436123493172283,
+            "area_px2": 59.999832094616586
+          }
+        ],
+        "classification": [
+          {
+            "distance_m": 1590.4588385764457,
+            "width_px": 40.305385225950296,
+            "height_px": 9.924124574265162,
+            "area_px2": 399.9956639960773
+          }
+        ]
+      },
+      "max": {
+        "detection": [],
+        "classification": []
+      }
+    }
+  },
+  "metadata": {
+    "target_names": {
+      "mini_inspire": "DJI Inspire 3"
+    },
+    "target_nato_classes": {
+      "mini_inspire": "mini"
+    }
+  }
+}

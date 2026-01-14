@@ -19,3 +19,8 @@ targets:
   width_m: 0.585
   height_m: 0.215
   nato_class: mini
+- id: dji_mavic_3_classic
+  name: DJI Mavic 3 Classic
+  width_m: 347.0
+  height_m: 107.0
+  nato_class: mini

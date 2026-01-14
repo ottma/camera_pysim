@@ -1,0 +1,47 @@
+{
+  "run_id": "2026-01-14T14-53-28_hevi_track_m_hd720_best_hevi",
+  "timestamp": "2026-01-14T14:53:28.346733",
+  "config": {
+    "camera_id": "hevi_track_m_hd720_best_hevi",
+    "target_ids": [
+      "dji_matrice30T"
+    ],
+    "detection_threshold_px2": 60.0,
+    "classification_threshold_px2": 400.0,
+    "num_points": 1000
+  },
+  "results": {
+    "dji_matrice30T": {
+      "min": {
+        "detection": [
+          {
+            "distance_m": 4846.574783700335,
+            "width_px": 14.753777520930804,
+            "height_px": 4.06674637221951,
+            "area_px2": 59.999871209779094
+          }
+        ],
+        "classification": [
+          {
+            "distance_m": 1877.0925722683705,
+            "width_px": 38.093939831452836,
+            "height_px": 10.50025271936158,
+            "area_px2": 399.99599530640904
+          }
+        ]
+      },
+      "max": {
+        "detection": [],
+        "classification": []
+      }
+    }
+  },
+  "metadata": {
+    "target_names": {
+      "dji_matrice30T": "DJI Matrice 30T"
+    },
+    "target_nato_classes": {
+      "dji_matrice30T": "mini"
+    }
+  }
+}

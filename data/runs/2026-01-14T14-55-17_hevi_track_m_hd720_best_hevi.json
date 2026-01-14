@@ -1,0 +1,47 @@
+{
+  "run_id": "2026-01-14T14-55-17_hevi_track_m_hd720_best_hevi",
+  "timestamp": "2026-01-14T14:55:17.554590",
+  "config": {
+    "camera_id": "hevi_track_m_hd720_best_hevi",
+    "target_ids": [
+      "micro_mini3"
+    ],
+    "detection_threshold_px2": 60.0,
+    "classification_threshold_px2": 400.0,
+    "num_points": 1000
+  },
+  "results": {
+    "micro_mini3": {
+      "min": {
+        "detection": [
+          {
+            "distance_m": 2206.297433417058,
+            "width_px": 20.055368314480027,
+            "height_px": 2.991684782639566,
+            "area_px2": 59.99934019666161
+          }
+        ],
+        "classification": [
+          {
+            "distance_m": 854.5375594917524,
+            "width_px": 51.7818928748767,
+            "height_px": 7.724370871309867,
+            "area_px2": 399.9825449839855
+          }
+        ]
+      },
+      "max": {
+        "detection": [],
+        "classification": []
+      }
+    }
+  },
+  "metadata": {
+    "target_names": {
+      "micro_mini3": "DJI Mini 3"
+    },
+    "target_nato_classes": {
+      "micro_mini3": "micro"
+    }
+  }
+}

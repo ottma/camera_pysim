@@ -1,0 +1,33 @@
+{
+  "run_id": "2026-01-14T14-53-19_hevi_track_m_sd900_crafter",
+  "timestamp": "2026-01-14T14:53:19.657396",
+  "config": {
+    "camera_id": "hevi_track_m_sd900_crafter",
+    "target_ids": [
+      "dji_mavic_3_classic"
+    ],
+    "detection_threshold_px2": 60.0,
+    "classification_threshold_px2": 400.0,
+    "num_points": 1000
+  },
+  "results": {
+    "dji_mavic_3_classic": {
+      "min": {
+        "detection": [],
+        "classification": []
+      },
+      "max": {
+        "detection": [],
+        "classification": []
+      }
+    }
+  },
+  "metadata": {
+    "target_names": {
+      "dji_mavic_3_classic": "DJI Mavic 3 Classic"
+    },
+    "target_nato_classes": {
+      "dji_mavic_3_classic": "mini"
+    }
+  }
+}

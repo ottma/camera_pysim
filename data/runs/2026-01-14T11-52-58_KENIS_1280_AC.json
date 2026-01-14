@@ -1,0 +1,47 @@
+{
+  "run_id": "2026-01-14T11-52-58_KENIS_1280_AC",
+  "timestamp": "2026-01-14T11:52:58.957938",
+  "config": {
+    "camera_id": "KENIS_1280_AC",
+    "target_ids": [
+      "mini_inspire"
+    ],
+    "detection_threshold_px2": 60.0,
+    "classification_threshold_px2": 400.0,
+    "num_points": 1000
+  },
+  "results": {
+    "mini_inspire": {
+      "min": {
+        "detection": [
+          {
+            "distance_m": 2717.5866169675987,
+            "width_px": 17.369628961365258,
+            "height_px": 3.454299111212404,
+            "area_px2": 59.99989388333324
+          }
+        ],
+        "classification": [
+          {
+            "distance_m": 1052.5915253545825,
+            "width_px": 44.8471256095054,
+            "height_px": 8.918750719252216,
+            "area_px2": 399.9803337861708
+          }
+        ]
+      },
+      "max": {
+        "detection": [],
+        "classification": []
+      }
+    }
+  },
+  "metadata": {
+    "target_names": {
+      "mini_inspire": "DJI Inspire 3"
+    },
+    "target_nato_classes": {
+      "mini_inspire": "mini"
+    }
+  }
+}

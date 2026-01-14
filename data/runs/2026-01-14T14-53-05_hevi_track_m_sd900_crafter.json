@@ -1,0 +1,47 @@
+{
+  "run_id": "2026-01-14T14-53-05_hevi_track_m_sd900_crafter",
+  "timestamp": "2026-01-14T14:53:05.389810",
+  "config": {
+    "camera_id": "hevi_track_m_sd900_crafter",
+    "target_ids": [
+      "micro_mini3"
+    ],
+    "detection_threshold_px2": 60.0,
+    "classification_threshold_px2": 400.0,
+    "num_points": 1000
+  },
+  "results": {
+    "micro_mini3": {
+      "min": {
+        "detection": [
+          {
+            "distance_m": 1120.6670755858763,
+            "width_px": 19.418427086645092,
+            "height_px": 3.0897828992615337,
+            "area_px2": 59.99872394287297
+          }
+        ],
+        "classification": [
+          {
+            "distance_m": 434.14118170851555,
+            "width_px": 50.133907977487894,
+            "height_px": 7.977108454004869,
+            "area_px2": 399.9236211595208
+          }
+        ]
+      },
+      "max": {
+        "detection": [],
+        "classification": []
+      }
+    }
+  },
+  "metadata": {
+    "target_names": {
+      "micro_mini3": "DJI Mini 3"
+    },
+    "target_nato_classes": {
+      "micro_mini3": "micro"
+    }
+  }
+}

@@ -59,3 +59,33 @@ cameras:
     horizontal_deg: 20.0
     vertical_deg: 20.0
   description: test camera for control
+- id: ow_hd900ir
+  model: OpenWorks HD900 (Best openworks)
+  type: Thermal
+  sensor:
+    width_px: 1280
+    height_px: 720
+  fov:
+    horizontal_deg: 0.81
+    vertical_deg: 0.46
+  description: Best Openworks
+- id: ow_hd690
+  model: OpenWorks HD690 IR
+  type: Thermal
+  sensor:
+    width_px: 1280
+    height_px: 720
+  fov:
+    horizontal_deg: 1.06
+    vertical_deg: 0.6
+  description: Semi-best openworks camera
+- id: KENIS_1280_AC
+  model: KENIS 1280 AC
+  type: Thermal
+  sensor:
+    width_px: 1280
+    height_px: 1024
+  fov:
+    horizontal_deg: 1.1
+    vertical_deg: 1.1
+  description: Kenis 1280 AC (Hevi offers)

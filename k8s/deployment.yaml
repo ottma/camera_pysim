@@ -1,0 +1,71 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: camera-analysis
+  namespace: camera-analysis
+  labels:
+    app: camera-analysis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: camera-analysis
+  template:
+    metadata:
+      labels:
+        app: camera-analysis
+    spec:
+      containers:
+      - name: camera-analysis
+        image: camera-analysis:latest  # Update with your registry/image
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: PYTHONUNBUFFERED
+          value: "1"
+        volumeMounts:
+        - name: config
+          mountPath: /app/config
+        - name: data
+          mountPath: /app/data
+        - name: static
+          mountPath: /app/static
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /api/cameras
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /api/cameras
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+      volumes:
+      - name: config
+        persistentVolumeClaim:
+          claimName: camera-analysis-data
+          subPath: config
+      - name: data
+        persistentVolumeClaim:
+          claimName: camera-analysis-data
+          subPath: data
+      - name: static
+        persistentVolumeClaim:
+          claimName: camera-analysis-data
+          subPath: static
+
