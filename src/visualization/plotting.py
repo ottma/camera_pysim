@@ -35,7 +35,7 @@ def plot_target_analysis(
     plt.xlabel("Distance [m]")
     plt.ylabel("Pixel area [px²]")
     plt.title(f"{target.name} ({target.nato_class}) - {camera.model} camera")
-    plt.axhline(y=classification_threshold, color='green', linestyle='--', linewidth=1, label='Classification')
+    plt.axhline(y=classification_threshold, color='#862633', linestyle='--', linewidth=1, label='Classification')
     plt.axhline(y=detection_threshold, color='red', linestyle='--', linewidth=1, label='Detection')
     plt.xlim([distances[0], distances[-1]])
     plt.ylim(0)

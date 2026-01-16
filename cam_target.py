@@ -50,7 +50,7 @@ def plot_curves(target_width_min, pixel_areas_min, pixel_areas_max, distances, t
     plt.xlabel("Distance [m]")
     plt.ylabel("Pixel area [px^2]")
     plt.title(f"{target_type} UAV target pixel area vs distance. {camera_type} camera.")
-    plt.axhline(y=classification_pixel_area, color='green', linestyle='--', linewidth=1)
+    plt.axhline(y=classification_pixel_area, color='#862633', linestyle='--', linewidth=1)
     plt.axhline(y=detection_pixel_area, color='red', linestyle='--', linewidth=1)
     plt.xlim([distances[0], distances[-1]])
     plt.ylim(0)

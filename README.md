@@ -1,5 +1,7 @@
 # Camera Target Analysis
 
+> **⚠️ INTERNAL USE ONLY** - This tool is for internal use only and is not intended for external distribution.
+
 A web-based tool for analyzing camera detection and classification capabilities against UAV targets at various distances.
 
 ## Features

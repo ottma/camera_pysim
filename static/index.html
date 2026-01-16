@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Internal use only - Camera Target Analysis Tool">
+    <!-- INTERNAL USE ONLY - This tool is for internal use only and is not intended for external distribution -->
     <title>Camera Target Analysis</title>
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
     <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
@@ -26,7 +28,7 @@
         }
         h1 {
             color: #333;
-            border-bottom: 3px solid #4CAF50;
+            border-bottom: 3px solid #862633;
             padding-bottom: 10px;
         }
         h2 {
@@ -61,7 +63,7 @@
             gap: 8px;
         }
         button {
-            background: #4CAF50;
+            background: #862633;
             color: white;
             border: none;
             padding: 12px 24px;
@@ -73,7 +75,7 @@
             margin-top: 10px;
         }
         button:hover {
-            background: #45a049;
+            background: #6b1e28;
         }
         button:disabled {
             background: #ccc;
@@ -108,8 +110,8 @@
             margin-bottom: -2px;
         }
         .tab.active {
-            color: #4CAF50;
-            border-bottom-color: #4CAF50;
+            color: #862633;
+            border-bottom-color: #862633;
             font-weight: 600;
         }
         .tab-content {
@@ -131,8 +133,8 @@
             margin: 20px 0;
         }
         .success {
-            background: #e8f5e9;
-            color: #2e7d32;
+            background: #f5e6e8;
+            color: #862633;
             padding: 15px;
             border-radius: 4px;
             margin: 20px 0;
@@ -175,10 +177,22 @@
             font-size: 12px;
             color: #666;
         }
+        .internal-notice {
+            background: #fff3cd;
+            border: 2px solid #862633;
+            color: #862633;
+            padding: 12px 20px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-align: center;
+            font-size: 14px;
+        }
     </style>
 </head>
 <body>
     <div class="container" x-data="appData()" x-init="init()">
+        <div class="internal-notice">⚠️ INTERNAL USE ONLY - This tool is for internal use only and is not intended for external distribution</div>
         <h1>Camera Target Analysis</h1>
         
         <!-- Tabs -->
@@ -837,7 +851,7 @@
                             type: 'scatter',
                             mode: 'lines',
                             name: 'Classification',
-                            line: {color: 'green', dash: 'dash'}
+                            line: {color: '#862633', dash: 'dash'}
                         });
                         
                         Plotly.newPlot(chartId, traces, {
@@ -889,7 +903,7 @@
                             type: 'scatter',
                             mode: 'lines',
                             name: 'Classification',
-                            line: {color: 'green', dash: 'dash'}
+                            line: {color: '#862633', dash: 'dash'}
                         };
                         
                         Plotly.newPlot(chartId, [trace, detectionLine, classificationLine], {

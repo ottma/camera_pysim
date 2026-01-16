@@ -1,5 +1,7 @@
 # Camera Target Analysis - Architecture Plan
 
+> **⚠️ INTERNAL USE ONLY** - This tool is for internal use only and is not intended for external distribution.
+
 ## Current State Analysis
 
 ### Issues with Current Code
